@@ -4,248 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MediaGrab — تحميل</title>
-<meta name="description" content="MediaGrab — برنامج تحميل فيديوهات السوشيال ميديا. ويندوز · ماك · أندرويد · آيفون.">
+<meta name="description" content="MediaGrab — برنامج تحميل فيديوهات السوشيال ميديا. ويندوز · ماك · أندرويد.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237C3AED'/%3E%3Cpath d='M16 7v12m0 0l-5-5m5 5l5-5M8 24h16' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#0b0b12; --card:#14141f; --card-2:#1b1b29; --line:#2a2a3d;
-    --ink:#f2f2f7; --muted:#9a9ab0; --brand:#7c3aed; --brand-2:#a78bfa;
-    --warn:#f59e0b;
+    --bg:#0a0a11; --ink:#f4f4f8; --muted:#8f8fa6; --line:#23233a;
+    --brand:#7c3aed; --brand-2:#a78bfa; --panel:#13131e;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
     background:var(--bg); color:var(--ink); min-height:100vh;
     font-family:"Segoe UI","Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
-    line-height:1.7; padding:28px 16px 56px;
+    line-height:1.75; display:flex; align-items:center; justify-content:center;
+    padding:40px 20px;
   }
-  .wrap{max-width:820px;margin:0 auto}
-  header{text-align:center;margin-bottom:34px}
+  /* One soft glow behind the fold so the page doesn't read as a flat black box. */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(680px 380px at 50% 0%, rgba(124,58,237,.20), transparent 70%);
+  }
+  main{position:relative; width:100%; max-width:520px; text-align:center}
+
   .logo{
-    width:64px;height:64px;border-radius:16px;background:var(--brand);
-    display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;
+    width:72px;height:72px;border-radius:20px;background:var(--brand);
+    display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 14px 40px rgba(124,58,237,.35);
   }
-  h1{font-size:30px;margin:0 0 6px}
-  .sub{color:var(--muted);margin:0;font-size:15px}
-  .ver{
-    display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;
-    background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);
-    color:var(--brand-2);font-size:13px;font-weight:700;
+  h1{font-size:34px;margin:18px 0 4px;letter-spacing:-.5px}
+  .tag{color:var(--muted);margin:0 0 4px;font-size:15px}
+  .ver{color:var(--muted);font-size:13px;opacity:.75}
+
+  /* The one thing the page exists for. */
+  .cta{
+    display:block;margin:26px 0 0;padding:17px 20px;border-radius:14px;
+    background:var(--brand);color:#fff;text-decoration:none;
+    font-size:17px;font-weight:700;border:0;width:100%;font-family:inherit;
+    box-shadow:0 10px 30px rgba(124,58,237,.32); transition:transform .12s, background .12s;
   }
-  /* Deliberately 2×2, not auto-fit: with four cards an auto-fit track count of
-     3 leaves one card stranded on its own row, and which card that is changes
-     when we reorder for the visitor's OS. */
-  .grid{display:grid;grid-template-columns:1fr;gap:16px}
-  @media (min-width:720px){ .grid{grid-template-columns:1fr 1fr} }
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;
-    display:flex;flex-direction:column;
+  .cta:hover{background:#6d28d9;transform:translateY(-1px)}
+  .cta.off{background:var(--panel);color:var(--muted);box-shadow:none;border:1px solid var(--line);cursor:default}
+  .cta.off:hover{transform:none;background:var(--panel)}
+  .meta{color:var(--muted);font-size:12.5px;margin-top:10px;direction:ltr}
+
+  /* Everything that is not the visitor's own OS lives here, quietly. */
+  .others{
+    margin-top:26px;padding-top:20px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
   }
-  .card.you{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,58,237,.16)}
-  .card h2{font-size:19px;margin:0 0 2px;display:flex;align-items:center;gap:10px}
-  .badge{
-    font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
-    background:var(--brand);color:#fff;
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);text-decoration:none;font-size:13.5px;
+    transition:border-color .12s,color .12s;
   }
-  .card .note{color:var(--muted);font-size:13px;margin:6px 0 16px;min-height:38px}
-  .btn{
-    display:block;text-align:center;text-decoration:none;padding:12px 14px;border-radius:11px;
-    font-weight:700;font-size:15px;background:var(--brand);color:#fff;border:0;cursor:pointer;
-    width:100%;font-family:inherit;
-  }
-  .btn:hover{background:#6d28d9}
-  .btn.ghost{background:transparent;color:var(--brand-2);border:1px solid var(--line);margin-top:8px}
-  .btn.ghost:hover{background:var(--card-2)}
-  .btn[aria-disabled="true"]{background:var(--card-2);color:var(--muted);cursor:default;border:1px dashed var(--line)}
-  .btn[aria-disabled="true"]:hover{background:var(--card-2)}
-  .size{color:var(--muted);font-size:12px;text-align:center;margin-top:8px;direction:ltr}
-  .steps{
-    margin:14px 0 0;padding:12px 14px;background:var(--card-2);border-radius:10px;
+  .pill:hover{border-color:var(--brand);color:var(--brand-2)}
+  .pill.off{color:var(--muted);opacity:.55;cursor:default}
+  .pill.off:hover{border-color:var(--line);color:var(--muted)}
+  .pill svg{opacity:.85}
+
+  /* Mac quarantine step — shown only when it applies to this visitor. */
+  .note{
+    display:none;margin-top:16px;padding:14px 16px;text-align:right;
+    background:var(--panel);border:1px solid var(--line);border-radius:13px;
     font-size:13px;color:var(--muted);
   }
-  .steps b{color:var(--ink)}
-  code{
-    display:block;direction:ltr;text-align:left;background:#000;color:#7ee787;
-    padding:9px 11px;border-radius:8px;font-size:12px;margin-top:8px;
-    overflow-x:auto;white-space:nowrap;font-family:ui-monospace,Consolas,monospace;
+  .note.show{display:block}
+  .note b{color:var(--ink);font-weight:700}
+  .note code{
+    display:block;direction:ltr;text-align:left;margin-top:9px;
+    background:#000;color:#7ee787;padding:10px 12px;border-radius:9px;
+    font-size:12px;overflow-x:auto;white-space:nowrap;
+    font-family:ui-monospace,Consolas,monospace;
   }
-  .copy{
-    background:none;border:0;color:var(--brand-2);font:inherit;font-size:12px;
-    cursor:pointer;padding:6px 0 0;
-  }
-  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
-  footer a{color:var(--brand-2)}
-  .err{
-    display:none;text-align:center;background:rgba(245,158,11,.1);
-    border:1px solid rgba(245,158,11,.3);color:var(--warn);
-    padding:12px;border-radius:11px;margin-bottom:18px;font-size:14px;
-  }
+  .copy{background:none;border:0;color:var(--brand-2);font:inherit;font-size:12.5px;cursor:pointer;padding:8px 0 0}
+
+  footer{margin-top:28px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--brand-2)}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main>
 
-  <header>
-    <div class="logo">
-      <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 6v13m0 0l-5.5-5.5M16 19l5.5-5.5M7 25h18"/>
-      </svg>
-    </div>
-    <h1>MediaGrab</h1>
-    <p class="sub">حمّل فيديوهات وصور تيك توك · إنستجرام · فيسبوك · بينترست · يوتيوب — بجودتها الأصلية. مجاني وبلا سريال.</p>
-    <span class="ver" id="ver">…</span>
-  </header>
-
-  <div class="err" id="err"></div>
-
-  <div class="grid" id="grid">
-
-    <div class="card" id="c-win">
-      <h2>ويندوز <span class="badge" style="display:none">جهازك</span></h2>
-      <div class="note">Windows 10 / 11 — ملف تثبيت واحد، والبرنامج بيحدّث نفسه لوحده بعد كده.</div>
-      <a class="btn" id="dl-win" aria-disabled="true">…</a>
-      <div class="size" id="sz-win"></div>
-    </div>
-
-    <div class="card" id="c-mac">
-      <h2>ماك <span class="badge" style="display:none">جهازك</span></h2>
-      <div class="note">macOS 11 أو أحدث. اعرف نوع معالجك من قائمة  ← About This Mac.</div>
-      <a class="btn" id="dl-mac-arm" aria-disabled="true">…</a>
-      <a class="btn ghost" id="dl-mac-x64" aria-disabled="true">…</a>
-      <div class="size" id="sz-mac"></div>
-      <div class="steps">
-        <b>خطوة واجبة أول مرة:</b> بعد ما تسحب التطبيق لمجلد Applications، افتح
-        Terminal ونفّذ السطر ده — من غيره الماك هيقول «damaged».
-        <code id="xattr">xattr -dr com.apple.quarantine /Applications/MediaGrab.app</code>
-        <button class="copy" data-copy="xattr">نسخ الأمر</button>
-      </div>
-    </div>
-
-    <div class="card" id="c-android">
-      <h2>أندرويد <span class="badge" style="display:none">جهازك</span></h2>
-      <div class="note">Android 7 أو أحدث. التحميل بيحصل على الفون نفسه — بلا سيرفر وسيط.</div>
-      <a class="btn" id="dl-android" aria-disabled="true">…</a>
-      <div class="size" id="sz-android"></div>
-      <div class="steps">
-        <b>تثبيت APK:</b> افتح الملف بعد ما ينزل ← لو الفون سأل، فعّل
-        «السماح بالتثبيت من هذا المصدر» ← تثبيت.
-      </div>
-    </div>
-
-    <div class="card" id="c-ios">
-      <h2>آيفون / آيباد <span class="badge" style="display:none">جهازك</span></h2>
-      <div class="note">iOS 15 أو أحدث.</div>
-      <a class="btn" id="dl-ios" aria-disabled="true">…</a>
-      <div class="size" id="sz-ios"></div>
-      <div class="steps" id="ios-note" style="display:none"></div>
-    </div>
-
+  <div class="logo">
+    <svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 6v13m0 0l-5.5-5.5M16 19l5.5-5.5M7 25h18"/>
+    </svg>
   </div>
+
+  <h1>MediaGrab</h1>
+  <p class="tag">حمّل من تيك توك · إنستجرام · فيسبوك · بينترست · يوتيوب</p>
+  <p class="ver" id="ver">…</p>
+
+  <a class="cta off" id="cta">…</a>
+  <div class="meta" id="meta"></div>
+
+  <div class="note" id="mac-note">
+    <b>أول مرة بس:</b> بعد ما تسحبه لمجلد Applications، افتح Terminal وحطّ السطر ده.
+    من غيره الماك هيقول «damaged».
+    <code id="xattr">xattr -dr com.apple.quarantine /Applications/MediaGrab.app</code>
+    <button class="copy" data-copy="xattr">نسخ</button>
+  </div>
+
+  <nav class="others" id="others"></nav>
 
   <footer>
     <span id="pub"></span>
-    <a href="https://github.com/ahmedsamirfreelancer/mediagrab-releases/releases" target="_blank" rel="noopener">كل الإصدارات</a>
+    <a href="https://github.com/ahmedsamirfreelancer/mediagrab-releases/releases" target="_blank" rel="noopener">الإصدارات السابقة</a>
   </footer>
 
-</div>
+</main>
 
 <script>
 (function () {
   var REPO = 'ahmedsamirfreelancer/mediagrab-releases';
   var $ = function (id) { return document.getElementById(id); };
 
+  var ICON = {
+    win: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l8-1.1v7.2H3zM12 4.2L21 3v8.6h-9zM3 12.4h8v7.2l-8-1.1zM12 12.4h9V21l-9-1.2z"/></svg>',
+    mac: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.2 1.2-2.4 1.3-2.5-.1 0-2.5-1-2.5-3.4zM14.2 5.4c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2-.5 2.7-1.3z"/></svg>',
+    android: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9h12v8.5a1 1 0 01-1 1h-1.2V22a1.2 1.2 0 01-2.4 0v-3.5h-2.8V22a1.2 1.2 0 01-2.4 0v-3.5H7a1 1 0 01-1-1zM3.7 9.4a1.2 1.2 0 012.4 0v5.3a1.2 1.2 0 01-2.4 0zm14.2 0a1.2 1.2 0 012.4 0v5.3a1.2 1.2 0 01-2.4 0zM8.3 3.1l.9 1.6A6.3 6.3 0 0112 4c1 0 2 .2 2.8.7l.9-1.6a.4.4 0 10-.7-.4l-.9 1.6A5.6 5.6 0 0012 3.7c-.7 0-1.4.1-2.1.4L9 2.7a.4.4 0 10-.7.4zM6 8c.2-2.2 2.8-4 6-4s5.8 1.8 6 4z"/></svg>',
+    ios: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="2" width="12" height="20" rx="2.5"/></svg>'
+  };
+
+  // Everything the page knows about a platform, in one place.
+  var PLATFORMS = {
+    win:     { label: 'ويندوز',  match: function (n) { return /\.exe$/i.test(n); } },
+    mac:     { label: 'ماك',     match: function (n) { return /arm64\.dmg$/i.test(n); },
+               alt: { label: 'ماك Intel', match: function (n) { return /x64\.dmg$/i.test(n); } } },
+    android: { label: 'أندرويد', match: function (n) { return /\.apk$/i.test(n); } },
+    ios:     { label: 'آيفون',   match: function (n) { return /\.ipa$/i.test(n); },
+               why: 'آبل مابتسمحش بتطبيقات التحميل على الـApp Store.' }
+  };
+
   function human(bytes) {
     if (!bytes) return '';
     var mb = bytes / 1048576;
-    return mb >= 1024 ? (mb / 1024).toFixed(2) + ' GB' : Math.round(mb) + ' MB';
+    return mb >= 1024 ? (mb / 1024).toFixed(1) + ' GB' : Math.round(mb) + ' MB';
   }
 
-  // Point each button at a real asset, or leave it greyed out with an honest
-  // label. A dead link is worse than a button that says "not available".
-  function setLink(btnId, sizeId, asset, label) {
-    var b = $(btnId);
-    if (!asset) {
-      b.textContent = label + ' — مش متاح';
-      b.setAttribute('aria-disabled', 'true');
-      b.removeAttribute('href');
-      return false;
-    }
-    b.textContent = label;
-    b.href = asset.browser_download_url;
-    b.removeAttribute('aria-disabled');
-    if (sizeId) $(sizeId).textContent = human(asset.size);
-    return true;
-  }
-
-  function pick(assets, test) {
-    for (var i = 0; i < assets.length; i++) if (test(assets[i].name)) return assets[i];
-    return null;
-  }
-
-  function highlightMyOS() {
+  function detect() {
     var ua = navigator.userAgent;
-    var id = null;
-    if (/Android/i.test(ua)) id = 'c-android';
-    else if (/iPhone|iPad|iPod/i.test(ua)) id = 'c-ios';
-    else if (/Macintosh|Mac OS X/i.test(ua)) id = 'c-mac';
-    else if (/Windows/i.test(ua)) id = 'c-win';
-    if (!id) return;
-    var card = $(id);
-    card.className += ' you';
-    card.querySelector('.badge').style.display = '';
-    // Put the visitor's own platform first — on a phone that is the only card
-    // above the fold.
-    var grid = $('grid');
-    grid.insertBefore(card, grid.firstChild);
+    if (/Android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    if (/Macintosh|Mac OS X/i.test(ua)) return 'mac';
+    if (/Windows/i.test(ua)) return 'win';
+    return 'win';
   }
 
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.getAttribute || !t.getAttribute('data-copy')) return;
-    var text = $(t.getAttribute('data-copy')).textContent;
-    navigator.clipboard.writeText(text).then(function () {
+    navigator.clipboard.writeText($(t.getAttribute('data-copy')).textContent).then(function () {
       var old = t.textContent;
       t.textContent = 'اتنسخ ✓';
-      setTimeout(function () { t.textContent = old; }, 1600);
+      setTimeout(function () { t.textContent = old; }, 1500);
     });
   });
 
-  highlightMyOS();
-
-  // Read the latest release live, so this page never goes stale and never needs
-  // to be redeployed when a new version ships.
+  // Read the latest release at load time: the page can never go stale, and a
+  // new version needs no redeploy here.
   fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (rel) {
-      var a = rel.assets || [];
-      var v = String(rel.tag_name || '').replace(/^v/, '');
-      $('ver').textContent = 'أحدث إصدار: ' + v;
+      var assets = rel.assets || [];
+      function find(m) { for (var i = 0; i < assets.length; i++) if (m(assets[i].name)) return assets[i]; return null; }
+
+      $('ver').textContent = 'الإصدار ' + String(rel.tag_name || '').replace(/^v/, '') + ' · مجاني وبلا سريال';
       if (rel.published_at) {
-        $('pub').textContent = 'آخر تحديث: ' + new Date(rel.published_at)
+        $('pub').textContent = new Date(rel.published_at)
           .toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }) + ' · ';
       }
 
-      setLink('dl-win', 'sz-win', pick(a, function (n) { return /\.exe$/i.test(n); }), 'تحميل لويندوز');
+      var mine = detect();
+      var cta = $('cta');
+      var mineAsset = find(PLATFORMS[mine].match);
 
-      setLink('dl-mac-arm', 'sz-mac', pick(a, function (n) { return /arm64\.dmg$/i.test(n); }), 'تحميل — Apple Silicon (M1–M4)');
-      setLink('dl-mac-x64', null, pick(a, function (n) { return /x64\.dmg$/i.test(n); }), 'تحميل — Intel');
-
-      setLink('dl-android', 'sz-android', pick(a, function (n) { return /\.apk$/i.test(n); }), 'تحميل لأندرويد');
-
-      var ipa = pick(a, function (n) { return /\.ipa$/i.test(n); });
-      if (!setLink('dl-ios', 'sz-ios', ipa, 'تحميل للآيفون')) {
-        $('dl-ios').textContent = 'لسه مش جاهز';
-        $('ios-note').style.display = '';
-        $('ios-note').innerHTML = '<b>ليه لسه؟</b> آبل مابتقبلش تطبيقات تحميل فيديو على الـApp Store، ' +
-          'وأي تثبيت برّه المتجر محتاج حساب Apple Developer وإعادة توقيع كل فترة. ' +
-          'لحد ما ده يتظبط، افتح الصفحة دي من سفاري على الآيفون وحمّل الفيديو من المتصفح.';
+      if (mineAsset) {
+        cta.className = 'cta';
+        cta.textContent = 'تحميل لـ' + PLATFORMS[mine].label;
+        cta.href = mineAsset.browser_download_url;
+        $('meta').textContent = human(mineAsset.size);
+      } else {
+        cta.textContent = 'نسخة ' + PLATFORMS[mine].label + ' لسه مش جاهزة';
+        $('meta').textContent = PLATFORMS[mine].why || '';
       }
+      if (mine === 'mac') $('mac-note').className = 'note show';
+
+      // Other platforms, plus the Intel build when the visitor is on a Mac.
+      var others = $('others'), order = ['win', 'mac', 'android', 'ios'];
+      order.forEach(function (key) {
+        var variants = [{ key: key, def: PLATFORMS[key] }];
+        if (key === 'mac' && PLATFORMS.mac.alt) variants.push({ key: 'mac', def: PLATFORMS.mac.alt });
+        variants.forEach(function (v, i) {
+          if (key === mine && i === 0) return; // already the big button
+          var a = find(v.def.match);
+          var el = document.createElement('a');
+          el.className = 'pill' + (a ? '' : ' off');
+          el.innerHTML = ICON[key] + '<span>' + v.def.label + (a ? '' : ' — قريبًا') + '</span>';
+          if (a) { el.href = a.browser_download_url; el.title = human(a.size); }
+          else if (v.def.why) { el.title = v.def.why; }
+          // Picking Mac from here should surface the quarantine step too.
+          if (key === 'mac') el.addEventListener('click', function () { $('mac-note').className = 'note show'; });
+          others.appendChild(el);
+        });
+      });
     })
     .catch(function (e) {
-      $('ver').textContent = 'تعذّر قراءة الإصدار';
-      var err = $('err');
-      err.style.display = '';
-      err.textContent = 'مش قادرين نجيب أحدث إصدار دلوقتي (' + e.message + '). جرّب «كل الإصدارات» تحت.';
+      $('ver').textContent = 'مش قادرين نوصل لأحدث إصدار';
+      var cta = $('cta');
+      cta.className = 'cta';
+      cta.textContent = 'افتح صفحة الإصدارات';
+      cta.href = 'https://github.com/' + REPO + '/releases/latest';
+      $('meta').textContent = e.message;
     });
 })();
 </script>
