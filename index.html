@@ -71,12 +71,29 @@
   }
   .note.show{display:block}
   .note b{color:var(--ink);font-weight:700}
+  .note-h{color:var(--ink);font-weight:700;font-size:14px;margin-bottom:10px}
+  .note ol.steps{margin:0;padding:0 20px 0 0;list-style:none;counter-reset:s}
+  .note ol.steps li{position:relative;padding-bottom:14px}
+  .note ol.steps li:last-child{padding-bottom:0}
+  .note ol.steps li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;right:-26px;top:2px;
+    width:19px;height:19px;border-radius:50%;
+    background:var(--brand);color:#fff;
+    font-size:11px;font-weight:700;line-height:19px;text-align:center;
+  }
   .note code{
     display:block;direction:ltr;text-align:left;margin-top:9px;
     background:#000;color:#7ee787;padding:10px 12px;border-radius:9px;
     font-size:12px;overflow-x:auto;white-space:nowrap;
     font-family:ui-monospace,Consolas,monospace;
   }
+  /* Inline .dmg mention — a chip, not a code block. */
+  .note code.i{
+    display:inline;background:rgba(255,255,255,.07);color:var(--ink);
+    padding:1px 6px;border-radius:5px;white-space:nowrap;font-size:11.5px;
+  }
+  .note .drag{display:block;width:100%;max-width:260px;margin:10px auto 2px;color:var(--muted)}
   .copy{background:none;border:0;color:var(--brand-2);font:inherit;font-size:12.5px;cursor:pointer;padding:8px 0 0}
 
   footer{margin-top:28px;color:var(--muted);font-size:12.5px}
@@ -99,10 +116,36 @@
   <div class="meta" id="meta"></div>
 
   <div class="note" id="mac-note">
-    <b>أول مرة بس:</b> بعد ما تسحبه لمجلد Applications، افتح Terminal وحطّ السطر ده.
-    من غيره الماك هيقول «damaged».
-    <code id="xattr">xattr -dr com.apple.quarantine /Applications/MediaGrab.app</code>
-    <button class="copy" data-copy="xattr">نسخ</button>
+    <div class="note-h">التثبيت على الماك — ٤ خطوات</div>
+
+    <ol class="steps">
+      <li>
+        افتح الملف اللي نزل (اسمه بينتهي بـ<code class="i">.dmg</code>). هتفتح
+        نافذة فيها أيقونة <b>MediaGrab</b> وجنبها مجلد <b>Applications</b>.
+      </li>
+      <li>
+        <b>اسحب</b> أيقونة MediaGrab بالماوس وسيبها فوق مجلد Applications.
+        السحبة دي هي التثبيت — مفيش زرار Install في الماك.
+        <!-- One picture beats the paragraph: this is the whole install. -->
+        <svg class="drag" viewBox="0 0 260 78" aria-hidden="true">
+          <rect x="6" y="12" width="248" height="60" rx="9" fill="none" stroke="currentColor" stroke-opacity=".28"/>
+          <rect x="26" y="26" width="32" height="32" rx="7" fill="#7c3aed"/>
+          <path d="M42 34v12m0 0l-4.5-4.5M42 46l4.5-4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="42" y="70" text-anchor="middle" font-size="9" fill="currentColor">MediaGrab</text>
+          <path d="M78 42h96" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="M168 36l8 6-8 6" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M192 30h14l3 4h17v22a3 3 0 01-3 3h-31a3 3 0 01-3-3z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-opacity=".45"/>
+          <text x="212" y="70" text-anchor="middle" font-size="9" fill="currentColor">Applications</text>
+        </svg>
+      </li>
+      <li>
+        دوس <b>Cmd + مسافة</b>، اكتب <b>Terminal</b> و<b>Enter</b>. الصق السطر ده
+        واضغط Enter. من غيره الماك هيقول «damaged» ومش هيفتح.
+        <code id="xattr">xattr -dr com.apple.quarantine /Applications/MediaGrab.app</code>
+        <button class="copy" data-copy="xattr">نسخ السطر</button>
+      </li>
+      <li>افتح <b>MediaGrab</b> من Launchpad أو من مجلد Applications. خلاص.</li>
+    </ol>
   </div>
 
   <nav class="others" id="others"></nav>
