@@ -247,14 +247,19 @@
 
       var mine = detect();
 
-      // On an Intel Mac, swap the two so the big button hands them the build
-      // that actually runs. Unknown → keep Apple Silicon: it is what nearly
-      // every Mac sold since 2020 needs, and the other one is one click away.
-      if (mine === 'mac' && macIsAppleSilicon() === false) {
+      // Handing a Mac user the wrong build is the one mistake that looks like a
+      // broken app: macOS answers an Intel binary on Apple Silicon by offering
+      // to install Rosetta, and if that fails all the user sees is Apple's bare
+      // "Installation failed". So when we can tell the chip apart, swap the two
+      // and drop the wrong one entirely — no way left to pick it by accident.
+      // Unknown chip → keep both, Apple Silicon first (nearly every Mac since 2020).
+      var silicon = mine === 'mac' ? macIsAppleSilicon() : null;
+      if (mine === 'mac' && silicon === false) {
         var armVariant = { cta: PLATFORMS.mac.cta, label: PLATFORMS.mac.label, match: PLATFORMS.mac.match };
         PLATFORMS.mac = { cta: PLATFORMS.mac.alt.cta, label: PLATFORMS.mac.alt.label,
                           match: PLATFORMS.mac.alt.match, alt: armVariant };
       }
+      if (mine === 'mac' && silicon !== null) delete PLATFORMS.mac.alt;
 
       var cta = $('cta');
       var mineAsset = find(PLATFORMS[mine].match);
