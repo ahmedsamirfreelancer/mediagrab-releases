@@ -1,4 +1,8 @@
-# MediaGrab Releases
+# MediaGrab — التحميلات
 
-Automated build artifacts for the MediaGrab desktop app (auto-update feed).
-Binaries only — source code is maintained privately.
+**صفحة التحميل:** https://ahmedsamirfreelancer.github.io/mediagrab-releases/
+
+فيها ويندوز + ماك + أندرويد + آيفون، وبتقرأ أحدث إصدار لحظيًا من الريليزات هنا
+(يعني مش محتاجة أي تحديث يدوي لما تنزل نسخة جديدة).
+
+البرنامج **مجاني ومن غير سريال**. المستودع ده فيه ملفات التثبيت بس — مفيش كود مصدري.

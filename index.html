@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaGrab — تحميل</title>
+<meta name="description" content="MediaGrab — برنامج تحميل فيديوهات السوشيال ميديا. ويندوز · ماك · أندرويد · آيفون.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237C3AED'/%3E%3Cpath d='M16 7v12m0 0l-5-5m5 5l5-5M8 24h16' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0b12; --card:#14141f; --card-2:#1b1b29; --line:#2a2a3d;
+    --ink:#f2f2f7; --muted:#9a9ab0; --brand:#7c3aed; --brand-2:#a78bfa;
+    --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); min-height:100vh;
+    font-family:"Segoe UI","Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;
+    line-height:1.7; padding:28px 16px 56px;
+  }
+  .wrap{max-width:940px;margin:0 auto}
+  header{text-align:center;margin-bottom:34px}
+  .logo{
+    width:64px;height:64px;border-radius:16px;background:var(--brand);
+    display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;
+  }
+  h1{font-size:30px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0;font-size:15px}
+  .ver{
+    display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;
+    background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);
+    color:var(--brand-2);font-size:13px;font-weight:700;
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;
+    display:flex;flex-direction:column;
+  }
+  .card.you{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,58,237,.16)}
+  .card h2{font-size:19px;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+  .badge{
+    font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+    background:var(--brand);color:#fff;
+  }
+  .card .note{color:var(--muted);font-size:13px;margin:6px 0 16px;min-height:38px}
+  .btn{
+    display:block;text-align:center;text-decoration:none;padding:12px 14px;border-radius:11px;
+    font-weight:700;font-size:15px;background:var(--brand);color:#fff;border:0;cursor:pointer;
+    width:100%;font-family:inherit;
+  }
+  .btn:hover{background:#6d28d9}
+  .btn.ghost{background:transparent;color:var(--brand-2);border:1px solid var(--line);margin-top:8px}
+  .btn.ghost:hover{background:var(--card-2)}
+  .btn[aria-disabled="true"]{background:var(--card-2);color:var(--muted);cursor:default;border:1px dashed var(--line)}
+  .btn[aria-disabled="true"]:hover{background:var(--card-2)}
+  .size{color:var(--muted);font-size:12px;text-align:center;margin-top:8px}
+  .steps{
+    margin:14px 0 0;padding:12px 14px;background:var(--card-2);border-radius:10px;
+    font-size:13px;color:var(--muted);
+  }
+  .steps b{color:var(--ink)}
+  code{
+    display:block;direction:ltr;text-align:left;background:#000;color:#7ee787;
+    padding:9px 11px;border-radius:8px;font-size:12px;margin-top:8px;
+    overflow-x:auto;white-space:nowrap;font-family:ui-monospace,Consolas,monospace;
+  }
+  .copy{
+    background:none;border:0;color:var(--brand-2);font:inherit;font-size:12px;
+    cursor:pointer;padding:6px 0 0;
+  }
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+  footer a{color:var(--brand-2)}
+  .err{
+    display:none;text-align:center;background:rgba(245,158,11,.1);
+    border:1px solid rgba(245,158,11,.3);color:var(--warn);
+    padding:12px;border-radius:11px;margin-bottom:18px;font-size:14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 6v13m0 0l-5.5-5.5M16 19l5.5-5.5M7 25h18"/>
+      </svg>
+    </div>
+    <h1>MediaGrab</h1>
+    <p class="sub">حمّل فيديوهات وصور تيك توك · إنستجرام · فيسبوك · بينترست · يوتيوب — بجودتها الأصلية. مجاني وبلا سريال.</p>
+    <span class="ver" id="ver">…</span>
+  </header>
+
+  <div class="err" id="err"></div>
+
+  <div class="grid" id="grid">
+
+    <div class="card" id="c-win">
+      <h2>ويندوز <span class="badge" style="display:none">جهازك</span></h2>
+      <div class="note">Windows 10 / 11 — ملف تثبيت واحد، والبرنامج بيحدّث نفسه لوحده بعد كده.</div>
+      <a class="btn" id="dl-win" aria-disabled="true">…</a>
+      <div class="size" id="sz-win"></div>
+    </div>
+
+    <div class="card" id="c-mac">
+      <h2>ماك <span class="badge" style="display:none">جهازك</span></h2>
+      <div class="note">macOS 11 أو أحدث. اعرف نوع معالجك من قائمة  ← About This Mac.</div>
+      <a class="btn" id="dl-mac-arm" aria-disabled="true">…</a>
+      <a class="btn ghost" id="dl-mac-x64" aria-disabled="true">…</a>
+      <div class="size" id="sz-mac"></div>
+      <div class="steps">
+        <b>خطوة واجبة أول مرة:</b> بعد ما تسحب التطبيق لمجلد Applications، افتح
+        Terminal ونفّذ السطر ده — من غيره الماك هيقول «damaged».
+        <code id="xattr">xattr -dr com.apple.quarantine /Applications/MediaGrab.app</code>
+        <button class="copy" data-copy="xattr">نسخ الأمر</button>
+      </div>
+    </div>
+
+    <div class="card" id="c-android">
+      <h2>أندرويد <span class="badge" style="display:none">جهازك</span></h2>
+      <div class="note">Android 7 أو أحدث. التحميل بيحصل على الفون نفسه — بلا سيرفر وسيط.</div>
+      <a class="btn" id="dl-android" aria-disabled="true">…</a>
+      <div class="size" id="sz-android"></div>
+      <div class="steps">
+        <b>تثبيت APK:</b> افتح الملف بعد ما ينزل ← لو الفون سأل، فعّل
+        «السماح بالتثبيت من هذا المصدر» ← تثبيت.
+      </div>
+    </div>
+
+    <div class="card" id="c-ios">
+      <h2>آيفون / آيباد <span class="badge" style="display:none">جهازك</span></h2>
+      <div class="note">iOS 15 أو أحدث.</div>
+      <a class="btn" id="dl-ios" aria-disabled="true">…</a>
+      <div class="size" id="sz-ios"></div>
+      <div class="steps" id="ios-note" style="display:none"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span id="pub"></span>
+    <a href="https://github.com/ahmedsamirfreelancer/mediagrab-releases/releases" target="_blank" rel="noopener">كل الإصدارات</a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var REPO = 'ahmedsamirfreelancer/mediagrab-releases';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function human(bytes) {
+    if (!bytes) return '';
+    var mb = bytes / 1048576;
+    return mb >= 1024 ? (mb / 1024).toFixed(2) + ' GB' : Math.round(mb) + ' MB';
+  }
+
+  // Point each button at a real asset, or leave it greyed out with an honest
+  // label. A dead link is worse than a button that says "not available".
+  function setLink(btnId, sizeId, asset, label) {
+    var b = $(btnId);
+    if (!asset) {
+      b.textContent = label + ' — مش متاح';
+      b.setAttribute('aria-disabled', 'true');
+      b.removeAttribute('href');
+      return false;
+    }
+    b.textContent = label;
+    b.href = asset.browser_download_url;
+    b.removeAttribute('aria-disabled');
+    if (sizeId) $(sizeId).textContent = human(asset.size);
+    return true;
+  }
+
+  function pick(assets, test) {
+    for (var i = 0; i < assets.length; i++) if (test(assets[i].name)) return assets[i];
+    return null;
+  }
+
+  function highlightMyOS() {
+    var ua = navigator.userAgent;
+    var id = null;
+    if (/Android/i.test(ua)) id = 'c-android';
+    else if (/iPhone|iPad|iPod/i.test(ua)) id = 'c-ios';
+    else if (/Macintosh|Mac OS X/i.test(ua)) id = 'c-mac';
+    else if (/Windows/i.test(ua)) id = 'c-win';
+    if (!id) return;
+    var card = $(id);
+    card.className += ' you';
+    card.querySelector('.badge').style.display = '';
+    // Put the visitor's own platform first — on a phone that is the only card
+    // above the fold.
+    var grid = $('grid');
+    grid.insertBefore(card, grid.firstChild);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || !t.getAttribute('data-copy')) return;
+    var text = $(t.getAttribute('data-copy')).textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      var old = t.textContent;
+      t.textContent = 'اتنسخ ✓';
+      setTimeout(function () { t.textContent = old; }, 1600);
+    });
+  });
+
+  highlightMyOS();
+
+  // Read the latest release live, so this page never goes stale and never needs
+  // to be redeployed when a new version ships.
+  fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (rel) {
+      var a = rel.assets || [];
+      var v = String(rel.tag_name || '').replace(/^v/, '');
+      $('ver').textContent = 'أحدث إصدار: ' + v;
+      if (rel.published_at) {
+        $('pub').textContent = 'آخر تحديث: ' + new Date(rel.published_at)
+          .toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }) + ' · ';
+      }
+
+      setLink('dl-win', 'sz-win', pick(a, function (n) { return /\.exe$/i.test(n); }), 'تحميل لويندوز');
+
+      setLink('dl-mac-arm', 'sz-mac', pick(a, function (n) { return /arm64\.dmg$/i.test(n); }), 'تحميل — Apple Silicon (M1–M4)');
+      setLink('dl-mac-x64', null, pick(a, function (n) { return /x64\.dmg$/i.test(n); }), 'تحميل — Intel');
+
+      setLink('dl-android', 'sz-android', pick(a, function (n) { return /\.apk$/i.test(n); }), 'تحميل لأندرويد');
+
+      var ipa = pick(a, function (n) { return /\.ipa$/i.test(n); });
+      if (!setLink('dl-ios', 'sz-ios', ipa, 'تحميل للآيفون')) {
+        $('dl-ios').textContent = 'لسه مش جاهز';
+        $('ios-note').style.display = '';
+        $('ios-note').innerHTML = '<b>ليه لسه؟</b> آبل مابتقبلش تطبيقات تحميل فيديو على الـApp Store، ' +
+          'وأي تثبيت برّه المتجر محتاج حساب Apple Developer وإعادة توقيع كل فترة. ' +
+          'لحد ما ده يتظبط، افتح الصفحة دي من سفاري على الآيفون وحمّل الفيديو من المتصفح.';
+      }
+    })
+    .catch(function (e) {
+      $('ver').textContent = 'تعذّر قراءة الإصدار';
+      var err = $('err');
+      err.style.display = '';
+      err.textContent = 'مش قادرين نجيب أحدث إصدار دلوقتي (' + e.message + '). جرّب «كل الإصدارات» تحت.';
+    });
+})();
+</script>
+</body>
+</html>
