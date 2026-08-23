@@ -125,13 +125,20 @@
     ios: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="2" width="12" height="20" rx="2.5"/></svg>'
   };
 
-  // Everything the page knows about a platform, in one place.
+  // Everything the page knows about a platform, in one place. `cta` is the big
+  // button, `label` the small pill — the Mac ones name the chip in both,
+  // because picking the wrong one is the single mistake that costs a download.
   var PLATFORMS = {
-    win:     { label: 'ويندوز',  match: function (n) { return /\.exe$/i.test(n); } },
-    mac:     { label: 'ماك',     match: function (n) { return /arm64\.dmg$/i.test(n); },
-               alt: { label: 'ماك Intel', match: function (n) { return /x64\.dmg$/i.test(n); } } },
-    android: { label: 'أندرويد', match: function (n) { return /\.apk$/i.test(n); } },
-    ios:     { label: 'آيفون',   match: function (n) { return /\.ipa$/i.test(n); },
+    win:     { cta: 'تحميل لويندوز', label: 'ويندوز',
+               match: function (n) { return /\.exe$/i.test(n); } },
+    mac:     { cta: 'تحميل للماك — Apple Silicon', label: 'ماك — Apple Silicon',
+               match: function (n) { return /arm64\.dmg$/i.test(n); },
+               alt: { cta: 'تحميل للماك — Intel', label: 'ماك — Intel',
+                      match: function (n) { return /x64\.dmg$/i.test(n); } } },
+    android: { cta: 'تحميل لأندرويد', label: 'أندرويد',
+               match: function (n) { return /\.apk$/i.test(n); } },
+    ios:     { cta: 'تحميل للآيفون', label: 'آيفون',
+               match: function (n) { return /\.ipa$/i.test(n); },
                why: 'آبل مابتسمحش بتطبيقات التحميل على الـApp Store.' }
   };
 
@@ -148,6 +155,27 @@
     if (/Macintosh|Mac OS X/i.test(ua)) return 'mac';
     if (/Windows/i.test(ua)) return 'win';
     return 'win';
+  }
+
+  // Intel or Apple Silicon? The user agent is identical on both — every Mac
+  // still reports "Intel Mac OS X". Handing an Apple Silicon user the Intel
+  // build makes macOS try to install Rosetta, and when that fails all they see
+  // is "Installation failed", which looks like a broken app.
+  //
+  // The GPU string is the one honest signal a browser exposes: Apple Silicon
+  // renders through "Apple GPU"/"Apple M…", Intel Macs through Intel or AMD.
+  function macIsAppleSilicon() {
+    try {
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return null;
+      var ext = gl.getExtension('WEBGL_debug_renderer_info');
+      var r = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+      if (!r) return null;
+      if (/apple/i.test(r)) return true;
+      if (/intel|amd|radeon|nvidia|geforce/i.test(r)) return false;
+      return null; // unknown — fall back to the safer default
+    } catch (e) { return null; }
   }
 
   document.addEventListener('click', function (e) {
@@ -175,12 +203,22 @@
       }
 
       var mine = detect();
+
+      // On an Intel Mac, swap the two so the big button hands them the build
+      // that actually runs. Unknown → keep Apple Silicon: it is what nearly
+      // every Mac sold since 2020 needs, and the other one is one click away.
+      if (mine === 'mac' && macIsAppleSilicon() === false) {
+        var armVariant = { cta: PLATFORMS.mac.cta, label: PLATFORMS.mac.label, match: PLATFORMS.mac.match };
+        PLATFORMS.mac = { cta: PLATFORMS.mac.alt.cta, label: PLATFORMS.mac.alt.label,
+                          match: PLATFORMS.mac.alt.match, alt: armVariant };
+      }
+
       var cta = $('cta');
       var mineAsset = find(PLATFORMS[mine].match);
 
       if (mineAsset) {
         cta.className = 'cta';
-        cta.textContent = 'تحميل لـ' + PLATFORMS[mine].label;
+        cta.textContent = PLATFORMS[mine].cta;
         cta.href = mineAsset.browser_download_url;
         $('meta').textContent = human(mineAsset.size);
       } else {
