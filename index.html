@@ -80,8 +80,6 @@
   .copy{background:none;border:0;color:var(--brand-2);font:inherit;font-size:12.5px;cursor:pointer;padding:8px 0 0}
 
   footer{margin-top:28px;color:var(--muted);font-size:12.5px}
-  footer a{color:var(--muted)}
-  footer a:hover{color:var(--brand-2)}
 </style>
 </head>
 <body>
@@ -109,10 +107,9 @@
 
   <nav class="others" id="others"></nav>
 
-  <footer>
-    <span id="pub"></span>
-    <a href="https://github.com/ahmedsamirfreelancer/mediagrab-releases/releases" target="_blank" rel="noopener">الإصدارات السابقة</a>
-  </footer>
+  <!-- No links off this page on purpose: the buttons above download the file
+       directly, and anything else just drops a normal user into GitHub. -->
+  <footer><span id="pub"></span></footer>
 
 </main>
 
@@ -174,7 +171,7 @@
       $('ver').textContent = 'الإصدار ' + String(rel.tag_name || '').replace(/^v/, '') + ' · مجاني وبلا سريال';
       if (rel.published_at) {
         $('pub').textContent = new Date(rel.published_at)
-          .toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }) + ' · ';
+          .toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
       }
 
       var mine = detect();
@@ -212,12 +209,12 @@
       });
     })
     .catch(function (e) {
-      $('ver').textContent = 'مش قادرين نوصل لأحدث إصدار';
+      $('ver').textContent = '';
       var cta = $('cta');
       cta.className = 'cta';
-      cta.textContent = 'افتح صفحة الإصدارات';
-      cta.href = 'https://github.com/' + REPO + '/releases/latest';
-      $('meta').textContent = e.message;
+      cta.textContent = 'حدّث الصفحة وجرّب تاني';
+      cta.href = location.pathname;
+      $('meta').textContent = 'مش قادرين نوصل لأحدث إصدار (' + e.message + ')';
     });
 })();
 </script>
