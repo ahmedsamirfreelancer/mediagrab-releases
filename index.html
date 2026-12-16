@@ -34,7 +34,7 @@
  {"@type":"SoftwareApplication","name":"MediaGrab","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, macOS, Android","inLanguage":"ar","url":"https://ahmedsamirfreelancer.github.io/mediagrab-releases/","image":"https://ahmedsamirfreelancer.github.io/mediagrab-releases/img/icon.png","screenshot":"https://ahmedsamirfreelancer.github.io/mediagrab-releases/img/home-light.webp","description":"برنامج مجاني لتنزيل فيديوهات تيك توك وإنستجرام وفيسبوك ويوتيوب وبنترست، ومتابعة مكتبات إعلانات فيسبوك وتيك توك.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
  {"@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"هل البرنامج مجاني فعلًا؟","acceptedAnswer":{"@type":"Answer","text":"أيوه. مجاني بالكامل ومن غير سريال ولا اشتراك، والتحديثات بتوصلك لوحدها."}},
-  {"@type":"Question","name":"بيشتغل على إيه؟","acceptedAnswer":{"@type":"Answer","text":"ويندوز 10 و11، الماك (Apple Silicon وIntel)، وأندرويد. الآيفون لأ، لأن آبل مابتسمحش ببرامج التنزيل على الـApp Store."}},
+  {"@type":"Question","name":"بيشتغل على إيه؟","acceptedAnswer":{"@type":"Answer","text":"ويندوز 10 و11، الماك (Apple Silicon وIntel)، وأندرويد. الآيفون لأ، لأن آبل مابتسمحش ببرامج التنزيل على متجر آبل."}},
   {"@type":"Question","name":"ويندوز طلّع رسالة حماية زرقا، أعمل إيه؟","acceptedAnswer":{"@type":"Answer","text":"دي رسالة SmartScreen بتظهر لأي برنامج جديد مش موقّع بشهادة. دوس «More info» وبعدين «Run anyway»."}},
   {"@type":"Question","name":"الماك بيقول إن البرنامج تالف ومش بيفتح","acceptedAnswer":{"@type":"Answer","text":"افتح Terminal والصق السطر ده: xattr -dr com.apple.quarantine /Applications/MediaGrab.app وبعدها افتح البرنامج عادي."}},
   {"@type":"Question","name":"أقدر أنزّل أي فيديو؟","acceptedAnswer":{"@type":"Answer","text":"نزّل المحتوى اللي من حقك تستخدمه: شغلك، أو للمراجعة والدراسة. إعادة نشر شغل حد تاني من غير إذنه مسؤوليتك."}}
@@ -164,7 +164,7 @@
     .others{min-height:80px;align-content:flex-start}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 </style>
 </head>
 <body>
@@ -258,7 +258,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
   <div class="wrap faq">
     <h2>أسئلة بتتسأل كتير</h2>
     <details><summary>هل البرنامج مجاني فعلًا؟</summary><p>أيوه. مجاني بالكامل ومن غير سريال ولا اشتراك، والتحديثات بتوصلك لوحدها.</p></details>
-    <details><summary>بيشتغل على إيه؟</summary><p>ويندوز 10 و11، الماك (Apple Silicon وIntel)، وأندرويد. الآيفون لأ، لأن آبل مابتسمحش ببرامج التنزيل على الـApp Store.</p></details>
+    <details><summary>بيشتغل على إيه؟</summary><p>ويندوز 10 و11، الماك (Apple Silicon وIntel)، وأندرويد. الآيفون لأ، لأن آبل مابتسمحش ببرامج التنزيل على متجر آبل.</p></details>
     <details><summary>ويندوز طلّع رسالة حماية زرقا، أعمل إيه؟</summary><p>دي رسالة SmartScreen بتظهر لأي برنامج جديد مش موقّع بشهادة. دوس «More info» وبعدين «Run anyway».</p></details>
     <details><summary>الماك بيقول إن البرنامج تالف ومش بيفتح</summary><p>افتح Terminal والصق <code>xattr -dr com.apple.quarantine /Applications/MediaGrab.app</code> وبعدها افتح البرنامج عادي.</p></details>
     <details><summary>أقدر أنزّل أي فيديو؟</summary><p>نزّل المحتوى اللي من حقك تستخدمه: شغلك، أو للمراجعة والدراسة. إعادة نشر شغل حد تاني من غير إذنه مسؤوليتك.</p></details>
@@ -304,7 +304,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
                match: function (n) { return /\.apk$/i.test(n); } },
     ios:     { cta: 'نزّل للآيفون', label: 'آيفون',
                match: function (n) { return /\.ipa$/i.test(n); },
-               why: 'آبل مابتسمحش ببرامج التنزيل على الـApp Store.' }
+               why: 'آبل مابتسمحش ببرامج التنزيل على متجر آبل.' }
   };
 
   function human(bytes) {
