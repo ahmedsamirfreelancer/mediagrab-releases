@@ -163,6 +163,8 @@
     .dl{max-width:none}
     .others{min-height:80px;align-content:flex-start}
   }
+  .vsg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+  @media (max-width:720px){.vsg{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 </style>
@@ -197,7 +199,7 @@ body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-l
       <div class="frame">
         <picture>
           <source srcset="img/home-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/home-light.webp" width="840" height="540" alt="شاشة MediaGrab الرئيسية: خانة واحدة تلصق فيها اللينك وزرار «نزّل»" fetchpriority="high">
+          <img src="img/home-light.webp" width="1100" height="780" alt="شاشة MediaGrab الرئيسية: خانة اللينك وتحتها التحميلات بالنسبة والوقت الفاضل" fetchpriority="high">
         </picture>
       </div>
     </div>
@@ -216,8 +218,8 @@ body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-l
       </div>
       <div class="frame">
         <picture>
-          <source srcset="img/home-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/home-light.webp" width="840" height="540" loading="lazy" alt="خانة التحميل واختيار الموقع والفولدر">
+          <source srcset="img/list-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="img/list-light.webp" width="1140" height="630" loading="lazy" alt="قايمة التحميلات: اللي خلص بزرار شغّل وافتح الفولدر، واللي شغّال بالنسبة">
         </picture>
       </div>
     </div>
@@ -230,7 +232,7 @@ body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-l
       <div class="frame">
         <picture>
           <source srcset="img/ads-dark.webp" media="(prefers-color-scheme: dark)">
-          <img src="img/ads-light.webp" width="840" height="540" loading="lazy" alt="شاشة الإعلانات: بحث بالمنتج مع فلاتر الدولة والمدة واللغة">
+          <img src="img/ads-light.webp" width="1100" height="505" loading="lazy" alt="شاشة الإعلانات: بحث بالمنتج مع فلاتر الدولة والمدة واللغة">
         </picture>
       </div>
     </div>
@@ -238,6 +240,19 @@ body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-l
     <div class="mini">
       <div class="card"><h3>حساب كامل مرة واحدة</h3><p>افتح الحساب من جوّه البرنامج ودوس «نزّل الكل»، أو اختار البوستات اللي عايزها بس.</p></div>
       <div class="card"><h3>دوّر بصورة</h3><p>الصق صورة منتج أو اسحبها على البرنامج، ويطلعلك المنتجات الشبهها.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="vs">
+  <div class="wrap">
+    <h2>ليه مش موقع تحميل؟</h2>
+    <p class="lead">كل اللي بيضايقك في مواقع التحميل، اتشال من الأول.</p>
+    <div class="vsg">
+      <div class="card"><h3>من غير إعلانات ونوافذ بتفتح لوحدها</h3><p>برنامج على جهازك، مفيش صفحة بتحوّلك على موقع تاني قبل ما الفيديو ينزل.</p></div>
+      <div class="card"><h3>كذا لينك مرة واحدة</h3><p>الصق 10 لينكات مع بعض، وكل واحد بيظهر في القايمة بنسبته. مش لينك لينك.</p></div>
+      <div class="card"><h3>بتعرف الفيديو راح فين</h3><p>كل ملف في الفولدر اللي اخترته، وجنبه زرار «شغّل» و«وريني مكانه».</p></div>
+      <div class="card"><h3>إنستجرام وفيسبوك المقفولين</h3><p>سجّل دخول مرة من الإعدادات، والبوستات اللي محتاجة حساب بتنزل عادي.</p></div>
     </div>
   </div>
 </section>
